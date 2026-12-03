@@ -47,6 +47,12 @@ Set `VITE_API_BASE_URL` if your backend is not at `http://127.0.0.1:8000`.
 
 The frontend dependencies are pinned in `frontend/package.json`. No deployment has been performed. For production, build with `npm run build`, serve the generated `frontend/dist` directory from a static host, run the FastAPI service with a production ASGI server, set `VITE_API_BASE_URL` to the deployed API address, and set `CORS_ORIGINS` to the deployed frontend origin.
 
+### Vercel deployment setup
+
+Deploy this repository as two Vercel projects: an API project with the repository root (`.`) as its Root Directory, and a dashboard project with `frontend` as its Root Directory. The API uses root `main.py`, `requirements.txt`, and `vercel.json`; the Vite project uses its normal build command and `dist` output. Deploy the API first, then set `VITE_API_BASE_URL` on the frontend project to the API's HTTPS origin. Set `CORS_ORIGINS` on the API project to the frontend's exact HTTPS origin. Redeploy after changing environment variables.
+
+Bulk uploads are capped at 4 MB to fit within Vercel's function request limit. On Vercel, the retention tracker defaults to SQLite under `/tmp` so the API can start on the function's writable scratch filesystem. That storage is temporary and may reset between function instances; use a hosted persistent database before relying on outreach records. This Vercel storage mode is for a demonstration, not durable production tracking.
+
 The frontend uses the `/analytics`, `/predict` and `/predict/bulk` API responses. Bulk input may include `customerID` for display; it must include all model feature columns and does not need the `Churn` target. The API currently permits the Vite development origins on port 5173; update the CORS allowlist in `backend/app/main.py` for a different deployment origin.
 
 ## Dashboard interpretation
@@ -68,7 +74,7 @@ The frontend uses the `/analytics`, `/predict` and `/predict/bulk` API responses
 
 Retention tracking is stored in `backend/data/retention_tracking.sqlite3` (override with `RETENTION_DB_PATH`). Only analyst-entered records and outcomes are summarized. An observed difference between offer and comparison groups is not proof that the offer caused the result; use consistent eligibility and random assignment for a credible evaluation. Test CSV and individual form values based on historical IBM Telco rows are in `test-data/`; those sample rows are not current customers or campaign records.
 
-Risk bands use configurable initial thresholds (Low below 0.40, Medium 0.40 to below 0.70, High at or above 0.70 by default); they have not been optimized through a separate threshold study. Bulk uploads are limited to 5 MB by default. The dataset and model are public academic prototype artifacts; do not submit production personal data without appropriate privacy and security controls.
+Risk bands use configurable initial thresholds (Low below 0.40, Medium 0.40 to below 0.70, High at or above 0.70 by default); they have not been optimized through a separate threshold study. Bulk uploads are limited to 4 MB by default (sized to stay below Vercel function request limits). The dataset and model are public academic prototype artifacts; do not submit production personal data without appropriate privacy and security controls.
 
 ## Tests
 Install `backend/requirements.txt`, then run `python -m pytest backend/tests -q` from the project root. Tests exercise health/model loading, individual input validation and prediction, bulk CSV handling, risk bands and historical analytics. Frontend production build command: `npm run build` from `frontend/`.

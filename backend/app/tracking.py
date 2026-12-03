@@ -1,11 +1,13 @@
 """Local, persistent log of retention outreach and follow-up outcomes."""
 from datetime import date, datetime, timezone
 from pathlib import Path
+import os
 import sqlite3
 
 from .config import ROOT
 
-TRACKING_DB = Path(__import__("os").getenv("RETENTION_DB_PATH", ROOT / "backend" / "data" / "retention_tracking.sqlite3"))
+_default_db = Path("/tmp/churnguard-retention.sqlite3") if os.getenv("VERCEL") == "1" else ROOT / "backend" / "data" / "retention_tracking.sqlite3"
+TRACKING_DB = Path(os.getenv("RETENTION_DB_PATH", str(_default_db)))
 
 
 def _connect():
