@@ -1,0 +1,75 @@
+{
+    "project": "ChurnGuard",
+    "model_name": "Voting soft",
+    "target": "Churn",
+    "positive_class": "Yes",
+    "class_labels": [
+        "No",
+        "Yes"
+    ],
+    "feature_columns": [
+        "gender",
+        "SeniorCitizen",
+        "Partner",
+        "Dependents",
+        "tenure",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod",
+        "MonthlyCharges",
+        "TotalCharges"
+    ],
+    "id_columns_excluded": [
+        "customerID"
+    ],
+    "numeric_features": [
+        "SeniorCitizen",
+        "tenure",
+        "MonthlyCharges",
+        "TotalCharges"
+    ],
+    "categorical_features": [
+        "gender",
+        "Partner",
+        "Dependents",
+        "PhoneService",
+        "MultipleLines",
+        "InternetService",
+        "OnlineSecurity",
+        "OnlineBackup",
+        "DeviceProtection",
+        "TechSupport",
+        "StreamingTV",
+        "StreamingMovies",
+        "Contract",
+        "PaperlessBilling",
+        "PaymentMethod"
+    ],
+    "random_seed": 42,
+    "python_version": "3.12.10",
+    "scikit_learn_version": "1.9.1",
+    "risk_thresholds": {
+        "low_max": 0.4,
+        "medium_max": 0.7,
+        "high_min": 0.7,
+        "status": "Initial configurable thresholds; not optimized"
+    },
+    "test_metrics": {
+        "Accuracy": 0.78240302743614,
+        "Precision": 0.5718390804597702,
+        "Recall": 0.7107142857142857,
+        "F1 Score": 0.6337579617834395,
+        "ROC-AUC": 0.8493771833057547,
+        "PR-AUC": 0.6600491430853442
+    },
+    "saved_at": "2026-12-01T22:59:14.798779"
+}

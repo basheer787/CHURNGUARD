@@ -1,0 +1,12 @@
+flowchart TD
+A[Public Telco churn CSV] --> B[Jupyter: cleaning, EDA, preprocessing, model comparison]
+B --> C[Complete fitted sklearn Pipeline]
+C --> D[model_pipeline.joblib]
+D --> E[FastAPI loads trained artifact]
+F[Retention analyst] --> G[React dashboard]
+G -->|POST /predict| E
+G -->|POST /predict/bulk| E
+E --> H[Prediction, probability, risk band]
+E --> I[Transparent retention suggestions]
+H --> G
+I --> G
